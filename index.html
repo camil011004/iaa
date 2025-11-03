@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Ngroide: Asistente IA Ultra</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <script type="module">
+        import { GoogleGenAI } from 'https://esm.run/@google/genai';
+        window.GoogleGenAI = GoogleGenAI; // Hace la clase accesible globalmente
+    </script>
+</head>
+<body>
+    <div class="chatbot-container">
+        <header class="chat-header">
+            <h2>⚡ Ngroide - Asistente IA Ultra</h2>
+        </header>
+        
+        <ul class="chatbox">
+            <li class="chat incoming">
+                <span class="material-symbols-outlined">psychology</span>
+                <p>¡Hola! Soy Ngroide, tu asistente de IA. Estoy listo para iluminar tus investigaciones. ¿Qué tema quieres que exploremos hoy?</p>
+            </li>
+        </ul>
+
+        <div class="chat-input-area">
+            <textarea placeholder="Pregunta a Ngroide..." required></textarea>
+            <button id="send-btn" title="Enviar mensaje">
+                <span class="material-symbols-outlined">send</span>
+            </button>
+        </div>
+    </div>
+    
+    <script type="module" src="script.js"></script>
+</body>
+</html>

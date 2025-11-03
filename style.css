@@ -1,0 +1,268 @@
+/* Importa la fuente Inter y Material Symbols */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+/* Variables CSS para una fácil personalización */
+:root {
+    --primary-color: #00e676; /* Verde neón vibrante */
+    --accent-color: #00b0ff; /* Azul eléctrico */
+    --background-dark: #121212; /* Fondo casi negro */
+    --background-card: #1e1e1e; /* Fondo de contenedores oscuro */
+    --text-color-light: #e0e0e0;
+    --text-color-dark: #a0a0a0;
+    --border-color: #333;
+    --shadow-dark: 0 5px 20px rgba(0, 230, 118, 0.2); /* Sombra con el color primario */
+    --font-family-base: 'Inter', sans-serif;
+}
+
+/* Base global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family-base);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--background-dark);
+    color: var(--text-color-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Ajuste para altura dinámica de móviles */
+    min-height: 100svh; 
+}
+
+/* Contenedor principal del Chatbot (Desktop/PC) */
+.chatbot-container {
+    width: 100%;
+    max-width: 650px; 
+    height: 90vh; 
+    background: var(--background-card);
+    border-radius: 18px; 
+    box-shadow: var(--shadow-dark);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    position: relative;
+    animation: fadeIn 0.8s ease-out; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Encabezado del chat */
+.chat-header {
+    background: linear-gradient(90deg, #1a1a1a, #2a2a2a); 
+    color: var(--primary-color); 
+    padding: 20px 25px;
+    text-align: center;
+    font-weight: 700; 
+    font-size: 1.4em;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5px;
+}
+
+/* Área de mensajes (chatbox) */
+.chatbox {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    background-color: #242424; 
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;
+}
+
+/* Estilo de la barra de desplazamiento (para navegadores WebKit) */
+.chatbox::-webkit-scrollbar {
+    width: 8px;
+    background-color: #2a2a2a;
+}
+.chatbox::-webkit-scrollbar-thumb {
+    background-color: var(--accent-color); 
+    border-radius: 4px;
+    border: 2px solid #242424; 
+}
+.chatbox::-webkit-scrollbar-track {
+    background-color: #242424;
+}
+
+/* Mensaje individual */
+.chat {
+    display: flex;
+    align-items: flex-start;
+    animation: messagePop 0.3s ease-out;
+}
+
+@keyframes messagePop {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat p {
+    padding: 14px 20px;
+    border-radius: 22px; 
+    max-width: 85%;
+    word-wrap: break-word;
+    font-size: 0.98em;
+    line-height: 1.6;
+    white-space: pre-wrap; 
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Mensajes entrantes (Ngroide) */
+.incoming {
+    justify-content: flex-start;
+}
+
+.incoming p {
+    background-color: #333; 
+    color: var(--text-color-light);
+    border-bottom-left-radius: 6px; 
+}
+
+.incoming span.material-symbols-outlined {
+    color: var(--primary-color); 
+    margin-right: 12px;
+    font-size: 30px; 
+    align-self: flex-start;
+    flex-shrink: 0; 
+    filter: drop-shadow(0 0 5px var(--primary-color));
+}
+
+/* Mensajes salientes (Usuario) */
+.outgoing {
+    justify-content: flex-end;
+}
+
+.outgoing p {
+    background-color: var(--accent-color); 
+    color: white;
+    border-bottom-right-radius: 6px; 
+    filter: drop-shadow(0 0 5px var(--accent-color)); 
+}
+
+/* Área de entrada del chat */
+.chat-input-area {
+    display: flex;
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    background: var(--background-card);
+    align-items: center;
+    position: relative; 
+    z-index: 10;
+}
+
+.chat-input-area textarea {
+    flex-grow: 1;
+    resize: none;
+    padding: 12px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px; 
+    margin-right: 12px;
+    font-family: inherit;
+    font-size: 1em;
+    color: var(--text-color-light);
+    background-color: #2a2a2a; 
+    max-height: 120px; 
+    min-height: 52px; 
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.chat-input-area textarea:focus {
+    border-color: var(--primary-color); 
+    box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.3);
+    outline: none;
+}
+
+.chat-input-area button {
+    background-color: var(--primary-color);
+    color: var(--background-dark); 
+    border: none;
+    width: 52px; 
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6em;
+    box-shadow: 0 3px 10px rgba(0, 230, 118, 0.4);
+}
+
+.chat-input-area button:hover {
+    background-color: #00c853; 
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 230, 118, 0.6);
+}
+
+.chat-input-area button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    transform: none; 
+    box-shadow: none;
+    filter: none;
+}
+
+.chat-input-area button .material-symbols-outlined {
+    color: var(--background-dark);
+}
+
+/* 📱 Media Query Clave para Móviles (Corrección de responsividad) */
+@media (max-width: 768px) {
+    /* **SOLUCIÓN PRINCIPAL: Ocupar todo el espacio en el móvil** */
+    .chatbot-container {
+        width: 100vw; 
+        max-width: 100%; 
+        height: 100vh; 
+        min-height: 100svh; /* Altura dinámica para móviles */
+        border-radius: 0;
+        box-shadow: none;
+        position: fixed; 
+        top: 0;
+        left: 0;
+        border: none;
+    }
+
+    /* Ajustes del área de entrada para asegurar que siempre sea visible */
+    .chat-input-area {
+        padding: 12px 15px;
+        position: sticky; 
+        bottom: 0;
+        width: 100%;
+    }
+
+    /* Ajustes menores de tamaño */
+    .chat-header {
+        padding: 18px 15px;
+        font-size: 1.2em;
+    }
+    .chatbox {
+        padding: 15px;
+        gap: 12px;
+    }
+    .chat-input-area textarea {
+        min-height: 45px;
+        max-height: 90px;
+    }
+    .chat-input-area button {
+        width: 45px;
+        height: 45px;
+        font-size: 1.4em;
+    }
+    .incoming span.material-symbols-outlined {
+        font-size: 26px;
+        margin-right: 8px;
+    }
+}
